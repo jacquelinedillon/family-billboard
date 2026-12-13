@@ -15,8 +15,9 @@ function save(key, value) {
   catch (e) { alert("This device's storage is full — try a smaller photo, or clear old entries at the bottom of the page."); return false; }
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const todayISO = () => { const d = new Date(); return d.toISOString().slice(0, 10); };
-function daysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+const localISO = (d) => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const todayISO = () => localISO(new Date());
+function daysAgoISO(n) { const d = new Date(); d.setDate(d.getDate() - n); return localISO(d); }
 function fmtDate(iso) {
   if (!iso) return "";
   const d = new Date(iso + "T12:00:00");
@@ -87,9 +88,10 @@ if (!localStorage.getItem(KEYS.seeded)) {
   localStorage.setItem(KEYS.seeded, "1");
 }
 
-let food = load(KEYS.food, []), health = load(KEYS.health, []), photos = load(KEYS.photos, []),
-    ideas = load(KEYS.ideas, []), chat = load(KEYS.chat, []), plans = load(KEYS.plans, []),
-    places = load(KEYS.places, []);
+const loadArr = (k) => { const v = load(k, []); return Array.isArray(v) ? v.filter((x) => x && typeof x === "object") : []; };
+let food = loadArr(KEYS.food), health = loadArr(KEYS.health), photos = loadArr(KEYS.photos),
+    ideas = loadArr(KEYS.ideas), chat = loadArr(KEYS.chat), plans = loadArr(KEYS.plans),
+    places = loadArr(KEYS.places);
 let foodRange = "week", healthRange = "week", placeFilter = "all";
 
 /* ---------- Age modes ---------- */
@@ -393,8 +395,9 @@ const DEFAULT_SB_CONFIG = {
   anonKey: "sb_publishable_pKQWd4K-CecYeoghzAh9qw_AAA5ILKI", // publishable key: public by design, RLS enforces access
   allowlist: ["jdillon2098@gmail.com", "mdngls@gmail.com"]
 };
-let sbConfig = load(KEYS.supabase, DEFAULT_SB_CONFIG);
-if (!sbConfig.url) sbConfig = { ...DEFAULT_SB_CONFIG };
+let sbConfig = load(KEYS.supabase, null);
+if (!sbConfig || typeof sbConfig !== "object") sbConfig = { ...DEFAULT_SB_CONFIG };
+if (!Array.isArray(sbConfig.allowlist)) sbConfig.allowlist = [...DEFAULT_SB_CONFIG.allowlist];
 const parseAllowlist = (text) => [...new Set(String(text || "").split(/[\s,;]+/)
   .map((e) => e.trim().toLowerCase()).filter((e) => e.includes("@")))];
 const allowlisted = (email) => !!email && sbConfig.allowlist.includes(String(email).toLowerCase());
