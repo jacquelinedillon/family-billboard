@@ -6,6 +6,11 @@
 <title>Our Family Billboard — Watcher App</title>
 <meta name="description" content="A kids-friendly family watcher app: photos, food log, movement, cookbook, ideas, chat, plans and places — growing with the family.">
 <meta name="theme-color" content="#ff6b6b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Our Family Billboard — Watcher App">
+<meta property="og:description" content="A kids-friendly, installable family watcher: photos, food log, movement, cookbook, ideas, chat, plans and places.">
+<meta property="og:image" content="assets/family-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -205,7 +210,7 @@
 
   <div class="panel" id="auth-panel">
     <h3>🔐 Family login <span class="hint">(only needed for live chat)</span></h3>
-    <p class="hint" id="auth-status" aria-live="polite">Live chat isn't connected yet — local notes below work without an account.</p>
+    <p class="hint" id="auth-status" aria-live="polite">Sign in with a family email for live chat — local notes below work without an account.</p>
     <form id="auth-form">
       <div class="form-grid">
         <label>Email <input type="email" id="auth-email" autocomplete="email" placeholder="parent@example.com"></label>
@@ -389,7 +394,7 @@
 
 <footer>
   <p>Made with ❤️ by Jacqueline &amp; Michael · Family Billboard</p>
-  <p class="hint">Family-safe: no exact addresses, no private details. Added entries live only in this browser.</p>
+  <p class="hint">Family-safe: no exact addresses, no private details. Added entries live only in this browser, except allowlisted live-chat messages. · <a href="WHITEPAPER.md">Security &amp; ethics white paper</a></p>
   <button type="button" class="btn btn--ghost advanced" id="clear-data">Clear this device's added entries</button>
 </footer>
 

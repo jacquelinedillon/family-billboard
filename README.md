@@ -2,8 +2,7 @@
 
 A kids-friendly, interconnected family watcher app for Jacqueline & Michael, merging the
 Couples Library's health & food-log concepts into a family version that grows with the kids.
-It installs as an app (PWA), works offline, and can optionally connect free Supabase
-live chat with email login.
+It installs as an app (PWA), works offline, and includes free Supabase live chat with email login (pre-configured for the family allowlist).
 
 **Live site:** https://jacquelinedillon.github.io/family-billboard/
 **Download ZIP:** https://github.com/jacquelinedillon/family-billboard/archive/refs/heads/main.zip
@@ -48,7 +47,12 @@ provide the install identity and home-screen shortcuts.
   colour + swatches, corner radius, shuffle/reset, and an "Ask Lotus" command box
   (try *cozy dark*, *energetic workout*, *ocean compact*). Persisted on the device.
 
-## Live chat + email login (optional, Supabase free tier)
+## Live chat + email login (Supabase free tier, pre-configured)
+
+The production build ships with the family Supabase project URL, publishable key and
+allowlist baked in, so family members just sign in. The manual steps below document how
+that backend was provisioned and how to reproduce it. See [WHITEPAPER.md](WHITEPAPER.md)
+for the full security, ethics and backend paper.
 
 Without configuration the chat is a **device-local notes wall** and nothing leaves the
 browser. A grown-up can connect a free [Supabase](https://supabase.com) project for real

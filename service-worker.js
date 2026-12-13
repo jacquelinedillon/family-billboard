@@ -1,7 +1,7 @@
 "use strict";
 /* Family Billboard service worker — offline-first cache for the static app.
    Bump CACHE_VERSION whenever files change so installed apps refresh. */
-const CACHE_VERSION = "family-billboard-v3";
+const CACHE_VERSION = "family-billboard-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
