@@ -388,7 +388,7 @@ $("#idea-form").addEventListener("submit", (e) => {
 
 /* ---------- Chat: device-local fallback + optional Supabase live chat ---------- */
 let sbClient = null, sbUser = null, sbChannel = null, liveMessages = [], liveReady = false;
-let sbConfig = load(KEYS.supabase, { url: "", anonKey: "", allowlist: [] });
+let sbConfig = load(KEYS.supabase, { url: "https://zgmovjcqojmincaimlqs.supabase.co", anonKey: "sb_publishable_pKQWd4K-CecYeoghzAh9qw_AAA5ILKI", allowlist: ["jdillon2098@gmail.com","mdngls@gmail.com"] }); if(!sbConfig.url){sbConfig={url:"https://zgmovjcqojmincaimlqs.supabase.co",anonKey:"sb_publishable_pKQWd4K-CecYeoghzAh9qw_AAA5ILKI",allowlist:["jdillon2098@gmail.com","mdngls@gmail.com"]};}
 const parseAllowlist = (text) => [...new Set(String(text || "").split(/[\s,;]+/)
   .map((e) => e.trim().toLowerCase()).filter((e) => e.includes("@")))];
 const allowlisted = (email) => !!email && sbConfig.allowlist.includes(String(email).toLowerCase());
