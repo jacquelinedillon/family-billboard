@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Family Billboard</title>
+<meta name="description" content="A cheerful family billboard: photos, notes, plans, trips, food favourites and kitchen fun.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">🌈 Family Billboard</a>
+    <div class="nav__links">
+      <a href="#photos">Photos</a><a href="#notes">Notes</a><a href="#plans">Plans</a>
+      <a href="#trips">Trips</a><a href="#food">Food</a><a href="#kitchen">Kitchen</a><a href="#health">Health</a>
+    </div>
+  </nav>
+  <div class="hero__inner" id="top">
+    <p class="eyebrow">Jacqueline &amp; Michael's family corner</p>
+    <h1>Welcome to our<br>Family Billboard!</h1>
+    <p class="lede">Pizza nights, crunchy salads, forest adventures, cats, drawing, and lots of yummy food — all in one happy place.</p>
+    <div class="hero__badges"><span>🍕 Pizza twice a week</span><span>🥗 Salads of all sorts</span><span>🌲 Algonquin dreams</span><span>🐱 Cat approved</span></div>
+  </div>
+</header>
+<main>
+<section id="photos" class="section">
+  <h2>📸 Family Photos</h2><p class="section__sub">Tap a photo to see it big.</p>
+  <div class="gallery">
+    <button class="card" data-caption="Smiles together"><img src="assets/family-1.jpg" alt="Jacqueline and Michael smiling together"><span>Smiles together</span></button>
+    <button class="card" data-caption="Mirror selfie day"><img src="assets/family-2.jpg" alt="Jacqueline and Michael mirror selfie"><span>Mirror selfie day</span></button>
+    <button class="card" data-caption="Moonlight magic"><img src="assets/family-3.jpg" alt="Jacqueline and Michael under moonlight"><span>Moonlight magic</span></button>
+  </div>
+</section>
+<section id="notes" class="section section--alt">
+  <h2>💌 Notes Wall</h2>
+  <div class="grid">
+    <article class="note note--yellow"><h3>Welcome!</h3><p>This is our happy billboard for family fun, food and adventures.</p></article>
+    <article class="note note--pink"><h3>Drawing time</h3><p>Grab pencils, draw a cat, a pizza, or a whole forest.</p></article>
+    <article class="note note--blue"><h3>Kindness counts</h3><p>Share a snack, say thank you, and make someone smile today.</p></article>
+  </div>
+</section>
+<section id="plans" class="section">
+  <h2>🗓️ Family Plans</h2>
+  <div class="grid">
+    <article class="tile"><h3>🍕 Pizza Night</h3><p>Mondays &amp; Wednesdays — homemade from scratch, new toppings every time, never the same twice!</p></article>
+    <article class="tile"><h3>🥗 Salad Party</h3><p>Crunchy, colourful salads of all sorts.</p></article>
+    <article class="tile"><h3>🎬 Movie &amp; Cocoa</h3><p>Blankets, popcorn, and a family favourite film.</p></article>
+  </div>
+</section>
+<section id="trips" class="section section--alt">
+  <h2>🌲 Trips &amp; Adventures</h2>
+  <div class="grid">
+    <article class="tile"><h3>Algonquin</h3><p>Trees, lakes, trails and starry skies.</p></article>
+    <article class="tile"><h3>Germany</h3><p>A someday adventure on our wish list.</p></article>
+    <article class="tile"><h3>British Columbia</h3><p>Mountains and ocean air, one day soon.</p></article>
+  </div>
+</section>
+<section id="food" class="section">
+  <h2>🍽️ Food Favourites</h2>
+  <div class="range" role="group" aria-label="Food view range">
+    <button data-range="week" class="is-active">Week</button><button data-range="month">Month</button>
+    <button data-range="year">Year</button><button data-range="all">All time</button>
+  </div>
+  <p id="food-summary" class="section__sub">This week: pizza night, salad party and breakfast plates.</p>
+  <div class="gallery">
+    <button class="card" data-caption="Pizza night favourite"><img src="assets/food-pizza.jpg" alt="Whole pizza"><span>Pizza night</span></button>
+    <button class="card" data-caption="Penne in tomato sauce"><img src="assets/food-pasta.jpg" alt="Penne pasta in tomato sauce"><span>Penne pasta</span></button>
+    <button class="card" data-caption="Breakfast plate with fruit"><img src="assets/food-breakfast.jpg" alt="Omelette breakfast plate with fruit"><span>Breakfast plate</span></button>
+    <button class="card" data-caption="Pizza on a wooden board"><img src="assets/food-pizza2.jpg" alt="Pizza on wooden board"><span>Wooden-board pizza</span></button>
+  </div>
+</section>
+<section id="kitchen" class="section section--alt">
+  <h2>👩‍🍳 Kitchen Fun</h2>
+  <div class="grid">
+    <article class="tile"><h3>Margherita Plus Pizza</h3><p>Tomato, mozzarella, basil — simple and perfect.</p></article>
+    <article class="tile"><h3>Shawarma Bowl</h3><p>Rice, chicken, crunchy veggies and garlic yogurt sauce.</p></article>
+    <article class="tile"><h3>Tzatziki Dip</h3><p>Yogurt, cucumber, lemon and dill. Great with pita!</p></article>
+  </div>
+</section>
+<section id="health" class="section">
+  <h2>👟 Family Health &amp; Movement</h2>
+  <p class="section__sub">Stronger together — walks, steps, sleep and play.</p>
+  <div class="grid">
+    <article class="tile"><h3>🚶 Daily Walks</h3><p>Evening strolls and weekend trail walks. Every step counts!</p></article>
+    <article class="tile"><h3>😴 Sleep Well</h3><p>Cosy bedtime routines help everyone recharge.</p></article>
+    <article class="tile"><h3>🏃 Move &amp; Play</h3><p>Dancing in the kitchen, stretching, and outdoor games.</p></article>
+  </div>
+</section>
+</main>
+<footer><p>Made with ❤️ by Jacqueline &amp; Michael · Family Billboard</p></footer>
+<dialog id="lightbox" aria-label="Photo viewer">
+  <button id="lightbox-close" aria-label="Close">✕</button>
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-caption"></p>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
