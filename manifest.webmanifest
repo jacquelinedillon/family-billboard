@@ -1,0 +1,91 @@
+{
+  "background_color": "#fffaf0",
+  "categories": [
+    "family",
+    "lifestyle",
+    "food",
+    "health"
+  ],
+  "description": "A kids-friendly family watcher app: photos, food log, movement, cookbook, ideas, chat, plans, places and Lotus Studio — growing with the family.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "180x180",
+      "src": "icons/apple-touch-icon.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "lang": "en-CA",
+  "name": "Our Family Billboard",
+  "orientation": "any",
+  "scope": "./",
+  "short_name": "Family Billboard",
+  "shortcuts": [
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png"
+        }
+      ],
+      "name": "Food Log",
+      "short_name": "Food",
+      "url": "./#food"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png"
+        }
+      ],
+      "name": "Move, Play & Sleep",
+      "short_name": "Move",
+      "url": "./#health"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png"
+        }
+      ],
+      "name": "Family Cookbook",
+      "short_name": "Cookbook",
+      "url": "./#kitchen"
+    },
+    {
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "icons/icon-192.png"
+        }
+      ],
+      "name": "Places & Trips",
+      "short_name": "Places",
+      "url": "./#places"
+    }
+  ],
+  "start_url": "./",
+  "theme_color": "#ff6b6b"
+}

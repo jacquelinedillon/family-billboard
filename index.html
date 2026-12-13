@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Family Billboard — Watcher App</title>
 <meta name="description" content="A kids-friendly family watcher app: photos, food log, movement, cookbook, ideas, chat, plans and places — growing with the family.">
+<meta name="theme-color" content="#ff6b6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Family Billboard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-age="growing">
@@ -14,7 +22,7 @@
     <div class="nav__links">
       <a href="#watcher">Watcher</a><a href="#photos">Photos</a><a href="#food">Food</a>
       <a href="#health">Move</a><a href="#kitchen">Cookbook</a><a href="#ideas">Ideas</a>
-      <a href="#chat">Chat</a><a href="#plans">Plans</a><a href="#places">Places</a>
+      <a href="#chat">Chat</a><a href="#plans">Plans</a><a href="#places">Places</a><a href="#studio">Lotus Studio</a><a href="#download">📲 Download</a>
     </div>
   </nav>
   <div class="hero__inner" id="top">
@@ -93,6 +101,8 @@
     <button type="button" data-food-range="all">All time</button>
   </div>
   <div class="totals" id="food-totals" aria-live="polite"></div>
+  <h3 class="chart-title" id="food-chart-title">Entries over time</h3>
+  <div class="chart chart--food" id="food-chart" role="img" aria-label="Bar chart of food entries over time"></div>
   <div class="gallery" id="food-gallery"></div>
   <ul class="entry-list" id="food-list"></ul>
 
@@ -126,7 +136,14 @@
     data-copy-growing="Stronger together — steps, walks, play and sleep. Every bit counts!"
     data-copy-teens="Movement tracker: steps, walks, active play and sleep, with a weekly chart."
     data-copy-grown="Family version of the Couples Library wellbeing tracker — gentle totals and a steps chart, no weight or calorie tracking.">Stronger together — steps, walks, play and sleep. Every bit counts!</p>
+  <div class="range" role="group" aria-label="Movement view range">
+    <button type="button" data-health-range="week" class="is-active">Week</button>
+    <button type="button" data-health-range="month">Month</button>
+    <button type="button" data-health-range="year">Year</button>
+    <button type="button" data-health-range="all">All time</button>
+  </div>
   <div class="totals" id="health-totals" aria-live="polite"></div>
+  <h3 class="chart-title" id="health-chart-title">Steps — last 7 days</h3>
   <div class="chart" id="steps-chart" role="img" aria-label="Bar chart of steps for the last seven days"></div>
   <p class="hint" id="health-cheer"></p>
   <ul class="entry-list" id="health-list"></ul>
@@ -154,6 +171,7 @@
     data-copy-growing="Our favourite recipes — tap one to open it, then log it in the food log when you make it."
     data-copy-teens="The family cookbook: pizza, shawarma, tzatziki, salads and meat sauces, all cross-linked."
     data-copy-grown="Kid-friendly edition of the Kitchen Grimoire — summaries with cross-links and one-tap food-log entries.">Our favourite recipes — tap one to open it, then log it in the food log when you make it.</p>
+  <label class="search-box">🔎 Search recipes <input type="search" id="recipe-search" placeholder="pizza, salad, sauce…"></label>
   <div class="grid" id="recipe-grid"></div>
 </section>
 
@@ -181,9 +199,28 @@
   <h2>💬 Family Chat &amp; Notes</h2>
   <p class="section__sub" data-copy-little="Leave a happy message for the family!"
     data-copy-growing="Leave notes and messages for each other on this billboard."
-    data-copy-teens="Family message wall for this device — great for shared tablets at home."
-    data-copy-grown="Notes wall for whoever opens this billboard on this device.">Leave notes and messages for each other on this billboard.</p>
-  <p class="local-note">📱 This is a <strong>device-local notes wall, not live chat</strong> — messages stay in this browser and aren't sent anywhere. For real messaging, use your usual family chat app.</p>
+    data-copy-teens="Live family chat when a grown-up connects Supabase — otherwise a device-local notes wall."
+    data-copy-grown="Optional Supabase live chat with email login and a family allowlist; device-local notes until connected.">Leave notes and messages for each other on this billboard.</p>
+  <p class="local-note" id="chat-mode">📱 <strong>Device-local notes wall</strong> — messages stay in this browser and aren't sent anywhere. A grown-up can connect free Supabase live chat below.</p>
+
+  <div class="panel" id="auth-panel">
+    <h3>🔐 Family login <span class="hint">(only needed for live chat)</span></h3>
+    <p class="hint" id="auth-status" aria-live="polite">Live chat isn't connected yet — local notes below work without an account.</p>
+    <form id="auth-form">
+      <div class="form-grid">
+        <label>Email <input type="email" id="auth-email" autocomplete="email" placeholder="parent@example.com"></label>
+        <label>Password <input type="password" id="auth-password" autocomplete="current-password" placeholder="For sign-in / sign-up"></label>
+      </div>
+      <div class="studio-actions">
+        <button class="btn" type="submit" id="auth-signin">Sign in</button>
+        <button class="btn btn--ghost" type="button" id="auth-signup">Create account</button>
+        <button class="btn btn--ghost" type="button" id="auth-magic">✉️ Email me a magic link</button>
+        <button class="btn btn--ghost" type="button" id="auth-signout" hidden>Sign out</button>
+      </div>
+    </form>
+    <p class="hint">Kids: only sign in with an email a grown-up put on the family allowlist. Never share your password or magic link.</p>
+  </div>
+
   <div class="chat-box" id="chat-box" aria-live="polite"></div>
   <form class="panel panel--inline" id="chat-form">
     <label class="sr-only" for="chat-who">Who is writing</label>
@@ -192,6 +229,37 @@
     <input type="text" id="chat-text" maxlength="240" placeholder="Write something kind…" required>
     <button class="btn" type="submit">Post</button>
   </form>
+  <details class="panel advanced" id="supabase-config-panel">
+    <summary><strong>⚙️ Grown-ups: connect live chat (Supabase, free)</strong></summary>
+    <p>Paste your Supabase project URL and <strong>anon / publishable public key</strong>. They're stored only in this browser.
+    <strong>Never paste the <code>service_role</code> / secret key</strong> — it bypasses all security and must stay private.</p>
+    <form id="supabase-config-form">
+      <div class="form-grid">
+        <label>Supabase project URL <input type="url" id="sb-url" placeholder="https://your-project.supabase.co"></label>
+        <label>Anon / publishable public key <input type="text" id="sb-anon-key" autocomplete="off" placeholder="eyJ… or sb_publishable_…"></label>
+        <label>Family email allowlist (one per line or comma-separated)
+          <textarea id="sb-allowlist" rows="3" placeholder="jacqueline@example.com&#10;michael@example.com"></textarea></label>
+      </div>
+      <div class="studio-actions">
+        <button class="btn" type="submit">Save &amp; connect live chat</button>
+        <button class="btn btn--ghost" type="button" id="sb-disconnect">Disconnect / forget config</button>
+      </div>
+      <p class="hint" id="sb-config-status" aria-live="polite"></p>
+    </form>
+    <details>
+      <summary><strong>📋 One-time setup instructions + exact SQL</strong></summary>
+      <ol>
+        <li>Create a free project at <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>.</li>
+        <li>In <strong>Authentication → Providers → Email</strong>, keep Email enabled. In <strong>Authentication → URL Configuration</strong>, set Site URL to this billboard's address and add it under Redirect URLs (needed for magic links / email confirmation).</li>
+        <li>Fill in the allowlist above with real family emails — the SQL below updates automatically — then copy it into <strong>SQL Editor</strong> in Supabase and run it once.</li>
+        <li>In <strong>Project Settings → API</strong>, copy the Project URL and the <strong>anon public</strong> key into the fields above. Never use the service_role key here.</li>
+        <li>Each family member creates an account above (or uses a magic link). After everyone is in, a grown-up can turn off new sign-ups in Authentication settings; the allowlist + row-level security still block everyone else.</li>
+        <li>To add/remove family later: update the allowlist above <em>and</em> the <code>family_allowlist</code> table in Supabase.</li>
+      </ol>
+      <button type="button" class="btn btn--ghost" id="copy-sql">Copy SQL</button>
+      <pre class="sql-box" id="supabase-sql" tabindex="0"></pre>
+    </details>
+  </details>
 </section>
 
 <!-- ============ PLANS ============ -->
@@ -219,6 +287,15 @@
     data-copy-growing="Our favourite places and someday trips — general areas only, no exact addresses."
     data-copy-teens="Place pins for memories and wish-list trips. Keep it general — city or park level."
     data-copy-grown="General-area place pins (no exact addresses) linking memories, food and trip wishes.">Our favourite places and someday trips — general areas only, no exact addresses.</p>
+  <div class="range" role="group" aria-label="Place filters">
+    <button type="button" data-place-filter="all" class="is-active">All places</button>
+    <button type="button" data-place-filter="Favourite">💚 Favourites</button>
+    <button type="button" data-place-filter="Wish trip">✨ Wish trips</button>
+    <button type="button" data-place-filter="Yummy">🍽️ Yummy memories</button>
+    <button type="button" data-place-filter="Photo">📸 Photo spots</button>
+  </div>
+  <div class="places-map" id="places-map" role="img" aria-label="Stylised map of general-area family places"></div>
+  <p class="hint">Stylised offline map — pins use general town/park/region areas only, never exact addresses. Tap a pin to jump to its card.</p>
   <div class="grid" id="places-grid"></div>
   <form class="panel" id="place-form">
     <h3>➕ Add a place</h3>
@@ -226,10 +303,87 @@
       <label>Place (general area) <input type="text" id="place-name" maxlength="60" placeholder="e.g. Algonquin Park" required></label>
       <label>Kind <select id="place-kind"><option>💚 Favourite</option><option>✨ Wish trip</option><option>🍽️ Yummy memory</option><option>📸 Photo spot</option></select></label>
       <label>Note <input type="text" id="place-note" maxlength="120" placeholder="Why we love it / dream of it"></label>
+      <label class="advanced">Latitude (general area, optional) <input type="number" id="place-lat" step="any" min="-90" max="90" placeholder="e.g. 45.42"></label>
+      <label class="advanced">Longitude (general area, optional) <input type="number" id="place-lng" step="any" min="-180" max="180" placeholder="e.g. -75.70"></label>
     </div>
     <button class="btn" type="submit">Pin the place</button>
     <p class="hint">Please keep places general (town, park or region) — never a home address.</p>
   </form>
+</section>
+
+<!-- ============ LOTUS STUDIO ============ -->
+<section id="studio" class="section section--alt">
+  <h2>🪷 Lotus Studio</h2>
+  <p class="section__sub">Let Lotus restyle the whole billboard — theme, accent colour, density and corners. Your look is remembered on this device.</p>
+  <h3>Theme</h3>
+  <div class="theme-grid" id="theme-grid" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="cozy">🧸 Cozy</button>
+    <button type="button" data-theme-choice="energetic">⚡ Energetic</button>
+    <button type="button" data-theme-choice="minimal">🤍 Minimal</button>
+    <button type="button" data-theme-choice="witch">🔮 Witch Grimoire</button>
+    <button type="button" data-theme-choice="spider">🕷️ Spider</button>
+    <button type="button" data-theme-choice="ocean">🌊 Ocean</button>
+    <button type="button" data-theme-choice="sunset">🌇 Sunset</button>
+    <button type="button" data-theme-choice="dark">🌙 Dark</button>
+  </div>
+  <div class="form-grid studio-controls">
+    <label>Density
+      <select id="ui-density"><option value="compact">Compact</option><option value="cozy">Cozy</option><option value="comfy">Comfy / big</option></select></label>
+    <label>Accent colour <input type="color" id="ui-accent" value="#ff6b6b"></label>
+    <label>Corners
+      <select id="ui-radius"><option value="12">Softly square</option><option value="20">Round</option><option value="30">Extra bubbly</option></select></label>
+  </div>
+  <div class="swatches" aria-label="Accent swatches">
+    <button type="button" data-accent="#ff6b6b" style="--sw:#ff6b6b" aria-label="Coral accent"></button>
+    <button type="button" data-accent="#2aa79b" style="--sw:#2aa79b" aria-label="Teal accent"></button>
+    <button type="button" data-accent="#7c5cff" style="--sw:#7c5cff" aria-label="Purple accent"></button>
+    <button type="button" data-accent="#f59e0b" style="--sw:#f59e0b" aria-label="Amber accent"></button>
+    <button type="button" data-accent="#ec4899" style="--sw:#ec4899" aria-label="Pink accent"></button>
+    <button type="button" data-accent="#2563eb" style="--sw:#2563eb" aria-label="Blue accent"></button>
+  </div>
+  <form class="panel" id="lotus-form">
+    <h3>✨ Ask Lotus to restyle it</h3>
+    <div class="panel--inline">
+      <label class="sr-only" for="lotus-command">Tell Lotus the look you want</label>
+      <input type="text" id="lotus-command" maxlength="120" placeholder="Try: cozy dark · energetic workout · ocean compact · witch bubbly">
+      <button class="btn" type="submit">Lotus, make it so</button>
+    </div>
+    <p class="hint" id="lotus-reply" aria-live="polite"></p>
+  </form>
+  <div class="studio-actions">
+    <button type="button" class="btn btn--ghost" id="ui-shuffle">🎲 Surprise me</button>
+    <button type="button" class="btn btn--ghost" id="ui-reset">Reset look</button>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD / INSTALL ============ -->
+<section id="download" class="section">
+  <h2>📲 Download the Family App</h2>
+  <p class="section__sub">Install the Family Billboard on your phone, tablet or computer — it opens full-screen like an app and keeps working offline after the first visit.</p>
+  <div class="grid">
+    <article class="tile download-card">
+      <h3>📱 Install the app</h3>
+      <p id="install-status">Checking whether this browser can install it…</p>
+      <button type="button" class="btn" id="install-btn" hidden>Install Family Billboard</button>
+      <details><summary>iPhone / iPad (Safari) instructions</summary>
+        <ol><li>Open this page in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> button (square with an arrow).</li><li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li><li>Open “Family Billboard” from your home screen — full-screen, offline-ready.</li></ol></details>
+      <details><summary>Android / Chrome instructions</summary>
+        <ol><li>Tap <strong>Install Family Billboard</strong> above if it appears, or open Chrome's ⋮ menu.</li><li>Choose <strong>Install app</strong> / <strong>Add to Home screen</strong>.</li><li>Confirm, then launch it from your home screen or app drawer.</li></ol></details>
+      <details><summary>Computer (Chrome / Edge)</summary>
+        <p>Click the install icon in the address bar, or the button above, then choose <strong>Install</strong>.</p></details>
+    </article>
+    <article class="tile download-card">
+      <h3>⬇️ Download a copy (ZIP)</h3>
+      <p>Want the files themselves? Download the whole billboard as a ZIP from GitHub, unzip it, and open <code>index.html</code> — or host the folder anywhere.</p>
+      <p><a class="btn btn--link" href="https://github.com/jacquelinedillon/family-billboard/archive/refs/heads/main.zip">Download ZIP from GitHub</a></p>
+      <p class="hint">Note: entries added in the app live in each device's browser storage, so a downloaded copy starts with the seeded favourites on that device.</p>
+    </article>
+    <article class="tile download-card">
+      <h3>🌐 Works offline</h3>
+      <p id="offline-status">Offline support is being prepared…</p>
+      <p>Photos, cookbook, logs, ideas, chat wall, places and Lotus Studio all work without a connection once the app has loaded once. Everything stays device-local except live-chat messages, and only if a grown-up connects Supabase.</p>
+    </article>
+  </div>
 </section>
 </main>
 
@@ -244,6 +398,7 @@
   <img id="lightbox-img" alt="">
   <p id="lightbox-caption"></p>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>
