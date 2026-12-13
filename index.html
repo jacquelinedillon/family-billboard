@@ -3,92 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Family Billboard</title>
-<meta name="description" content="A cheerful family billboard: photos, notes, plans, trips, food favourites and kitchen fun.">
+<title>Our Family Billboard — Watcher App</title>
+<meta name="description" content="A kids-friendly family watcher app: photos, food log, movement, cookbook, ideas, chat, plans and places — growing with the family.">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-age="growing">
 <header class="hero">
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top">🌈 Family Billboard</a>
     <div class="nav__links">
-      <a href="#photos">Photos</a><a href="#notes">Notes</a><a href="#plans">Plans</a>
-      <a href="#trips">Trips</a><a href="#food">Food</a><a href="#kitchen">Kitchen</a><a href="#health">Health</a>
+      <a href="#watcher">Watcher</a><a href="#photos">Photos</a><a href="#food">Food</a>
+      <a href="#health">Move</a><a href="#kitchen">Cookbook</a><a href="#ideas">Ideas</a>
+      <a href="#chat">Chat</a><a href="#plans">Plans</a><a href="#places">Places</a>
     </div>
   </nav>
   <div class="hero__inner" id="top">
     <p class="eyebrow">Jacqueline &amp; Michael's family corner</p>
     <h1>Welcome to our<br>Family Billboard!</h1>
-    <p class="lede">Pizza nights, crunchy salads, forest adventures, cats, drawing, and lots of yummy food — all in one happy place.</p>
+    <p class="lede" data-copy-little="Pizza, salads, forest adventures and yummy food — tap a card and play!"
+      data-copy-growing="Pizza nights, crunchy salads, forest adventures, cats and drawing — log food, movement, photos and ideas together."
+      data-copy-teens="Your family HQ: food log, movement tracker, cookbook, photo wall, ideas and chat — add your own entries as you grow."
+      data-copy-grown="An interconnected family watcher merging our food log, health &amp; movement, cookbook, photos, plans and places.">Pizza nights, crunchy salads, forest adventures, cats and drawing — log food, movement, photos and ideas together.</p>
+
+    <div class="age-picker" role="group" aria-label="Age mode">
+      <span class="age-picker__label">I am…</span>
+      <button type="button" data-age-mode="little">🧸 Little Kids</button>
+      <button type="button" data-age-mode="growing">🌱 Growing</button>
+      <button type="button" data-age-mode="teens">🎧 Teens</button>
+      <button type="button" data-age-mode="grown">👑 Grown-ups</button>
+    </div>
+    <p class="age-note" id="age-note"></p>
     <div class="hero__badges"><span>🍕 Pizza twice a week</span><span>🥗 Salads of all sorts</span><span>🌲 Algonquin dreams</span><span>🐱 Cat approved</span></div>
   </div>
 </header>
+
 <main>
-<section id="photos" class="section">
-  <h2>📸 Family Photos</h2><p class="section__sub">Tap a photo to see it big.</p>
-  <div class="gallery">
+<!-- ============ WATCHER DASHBOARD ============ -->
+<section id="watcher" class="section">
+  <h2>👀 Family Watcher</h2>
+  <p class="section__sub" data-copy-little="See what our family did! Tap a card to jump there."
+    data-copy-growing="Everything connects: tap a card to jump to that part of the billboard."
+    data-copy-teens="Live snapshot of the family logs on this device. Tap through to add or explore."
+    data-copy-grown="Interconnected dashboard — totals update from the food, movement, photo, idea and chat logs below.">Everything connects: tap a card to jump to that part of the billboard.</p>
+  <div class="dash">
+    <a class="dash__card dash__card--food" href="#food"><span class="dash__icon">🍽️</span><strong id="dash-food">—</strong><small>food logged this week</small><em id="dash-water"></em></a>
+    <a class="dash__card dash__card--move" href="#health"><span class="dash__icon">👟</span><strong id="dash-steps">—</strong><small>steps this week</small><em id="dash-sleep"></em></a>
+    <a class="dash__card dash__card--photos" href="#photos"><span class="dash__icon">📸</span><strong id="dash-photos">—</strong><small>photos on the wall</small><em>Add a new one →</em></a>
+    <a class="dash__card dash__card--ideas" href="#ideas"><span class="dash__icon">💡</span><strong id="dash-ideas">—</strong><small>ideas waiting</small><em id="dash-top-idea"></em></a>
+    <a class="dash__card dash__card--chat" href="#chat"><span class="dash__icon">💬</span><strong id="dash-chat">—</strong><small>family messages</small><em id="dash-last-chat"></em></a>
+    <a class="dash__card dash__card--plans" href="#plans"><span class="dash__icon">🗓️</span><strong id="dash-plan">Pizza Night</strong><small>next family plan</small><em>Mon &amp; Wed · homemade</em></a>
+  </div>
+  <p class="local-note">🔒 Entries you add are saved <strong>on this device only</strong> (browser storage) — they don't sync or publish anywhere. Grown-ups can clear them any time from the bottom of this page.</p>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<section id="photos" class="section section--alt">
+  <h2>📸 Family Photos</h2>
+  <p class="section__sub" data-copy-little="Tap a photo to see it BIG. Add your own picture!"
+    data-copy-growing="Tap a photo to see it big. Add your own — it stays on this device."
+    data-copy-teens="Photo wall. Uploads preview instantly and stay in this browser."
+    data-copy-grown="Photo wall with device-local uploads (resized in-browser, stored in localStorage).">Tap a photo to see it big. Add your own — it stays on this device.</p>
+  <div class="gallery" id="photo-gallery">
     <button class="card" data-caption="Smiles together"><img src="assets/family-1.jpg" alt="Jacqueline and Michael smiling together"><span>Smiles together</span></button>
     <button class="card" data-caption="Mirror selfie day"><img src="assets/family-2.jpg" alt="Jacqueline and Michael mirror selfie"><span>Mirror selfie day</span></button>
     <button class="card" data-caption="Moonlight magic"><img src="assets/family-3.jpg" alt="Jacqueline and Michael under moonlight"><span>Moonlight magic</span></button>
   </div>
+  <form class="panel" id="photo-form">
+    <h3>➕ Add a photo</h3>
+    <label>Choose a picture <input type="file" id="photo-file" accept="image/*" required></label>
+    <img id="photo-preview" class="preview" alt="Your photo preview" hidden>
+    <label>Caption <input type="text" id="photo-caption" maxlength="80" placeholder="e.g. Picnic day!"></label>
+    <button class="btn" type="submit">Pin it to the wall</button>
+    <p class="hint">Saved on this device only. Big photos are shrunk automatically so they fit.</p>
+  </form>
 </section>
-<section id="notes" class="section section--alt">
-  <h2>💌 Notes Wall</h2>
-  <div class="grid">
-    <article class="note note--yellow"><h3>Welcome!</h3><p>This is our happy billboard for family fun, food and adventures.</p></article>
-    <article class="note note--pink"><h3>Drawing time</h3><p>Grab pencils, draw a cat, a pizza, or a whole forest.</p></article>
-    <article class="note note--blue"><h3>Kindness counts</h3><p>Share a snack, say thank you, and make someone smile today.</p></article>
+
+<!-- ============ FOOD LOG ============ -->
+<section id="food" class="section">
+  <h2>🍽️ Food Log</h2>
+  <p class="section__sub" data-copy-little="What yummy food did you eat? Add it here!"
+    data-copy-growing="Log meals, snacks and water — just like the grown-ups' food tracker, family style."
+    data-copy-teens="Track meals, snacks and hydration. Link a cookbook recipe when you cook from the grimoire."
+    data-copy-grown="Family version of the Couples Library food log: meals, snacks, drinks and water, with recipe cross-links. No calories, no judgement.">Log meals, snacks and water — just like the grown-ups' food tracker, family style.</p>
+
+  <div class="range" role="group" aria-label="Food view range">
+    <button type="button" data-food-range="week" class="is-active">Week</button>
+    <button type="button" data-food-range="month">Month</button>
+    <button type="button" data-food-range="year">Year</button>
+    <button type="button" data-food-range="all">All time</button>
   </div>
+  <div class="totals" id="food-totals" aria-live="polite"></div>
+  <div class="gallery" id="food-gallery"></div>
+  <ul class="entry-list" id="food-list"></ul>
+
+  <form class="panel" id="food-form">
+    <h3>➕ Add food or water</h3>
+    <div class="form-grid">
+      <label>What kind?
+        <select id="food-type">
+          <option value="meal">🍽️ Meal</option><option value="snack">🍪 Snack</option>
+          <option value="drink">🧃 Drink</option><option value="water">💧 Water</option>
+        </select></label>
+      <label>What was it? <input type="text" id="food-name" maxlength="80" placeholder="e.g. Margherita pizza" required></label>
+      <label>Who? <select id="food-who"><option>Family</option><option>Jacqueline</option><option>Michael</option><option>Kiddo</option></select></label>
+      <label class="advanced">When? <input type="date" id="food-date"></label>
+      <label class="advanced">Cookbook recipe?
+        <select id="food-recipe"><option value="">— none —</option></select></label>
+      <label class="advanced">Photo (optional) <input type="file" id="food-file" accept="image/*"></label>
+    </div>
+    <img id="food-preview" class="preview" alt="Food photo preview" hidden>
+    <div class="quick-water">
+      <button type="button" class="btn btn--ghost" id="quick-water">💧 I drank a glass of water!</button>
+    </div>
+    <button class="btn" type="submit">Add to food log</button>
+  </form>
 </section>
-<section id="plans" class="section">
+
+<!-- ============ HEALTH & MOVEMENT ============ -->
+<section id="health" class="section section--alt">
+  <h2>👟 Move, Play &amp; Sleep</h2>
+  <p class="section__sub" data-copy-little="Did you run, dance or sleep well? Tell the billboard!"
+    data-copy-growing="Stronger together — steps, walks, play and sleep. Every bit counts!"
+    data-copy-teens="Movement tracker: steps, walks, active play and sleep, with a weekly chart."
+    data-copy-grown="Family version of the Couples Library wellbeing tracker — gentle totals and a steps chart, no weight or calorie tracking.">Stronger together — steps, walks, play and sleep. Every bit counts!</p>
+  <div class="totals" id="health-totals" aria-live="polite"></div>
+  <div class="chart" id="steps-chart" role="img" aria-label="Bar chart of steps for the last seven days"></div>
+  <p class="hint" id="health-cheer"></p>
+  <ul class="entry-list" id="health-list"></ul>
+
+  <form class="panel" id="health-form">
+    <h3>➕ Add movement or sleep</h3>
+    <div class="form-grid">
+      <label>What kind?
+        <select id="health-type">
+          <option value="steps">👟 Steps</option><option value="walk">🚶 Walk (minutes)</option>
+          <option value="play">🏃 Play / sport (minutes)</option><option value="sleep">😴 Sleep (hours)</option>
+        </select></label>
+      <label>How much? <input type="number" id="health-amount" min="0" step="any" placeholder="e.g. 5000" required></label>
+      <label>Who? <select id="health-who"><option>Family</option><option>Jacqueline</option><option>Michael</option><option>Kiddo</option></select></label>
+      <label class="advanced">When? <input type="date" id="health-date"></label>
+    </div>
+    <button class="btn" type="submit">Add it</button>
+  </form>
+</section>
+
+<!-- ============ COOKBOOK ============ -->
+<section id="kitchen" class="section">
+  <h2>👩‍🍳 Family Cookbook</h2>
+  <p class="section__sub" data-copy-little="Yummy recipes to make with a grown-up!"
+    data-copy-growing="Our favourite recipes — tap one to open it, then log it in the food log when you make it."
+    data-copy-teens="The family cookbook: pizza, shawarma, tzatziki, salads and meat sauces, all cross-linked."
+    data-copy-grown="Kid-friendly edition of the Kitchen Grimoire — summaries with cross-links and one-tap food-log entries.">Our favourite recipes — tap one to open it, then log it in the food log when you make it.</p>
+  <div class="grid" id="recipe-grid"></div>
+</section>
+
+<!-- ============ IDEAS ============ -->
+<section id="ideas" class="section section--alt">
+  <h2>💡 Ideas Wall</h2>
+  <p class="section__sub" data-copy-little="Got a fun idea? Stick it on the wall!"
+    data-copy-growing="Dream it, pin it, heart your favourites. Ideas can grow into plans and trips."
+    data-copy-teens="Pitch ideas for food, trips, projects and fun. Most-hearted rises to the watcher."
+    data-copy-grown="Idea capture for the whole family — heart to vote, then promote winners to Plans or Places.">Dream it, pin it, heart your favourites. Ideas can grow into plans and trips.</p>
+  <div class="grid" id="ideas-grid"></div>
+  <form class="panel" id="idea-form">
+    <h3>➕ Add an idea</h3>
+    <div class="form-grid">
+      <label>Kind <select id="idea-kind"><option>🎨 Fun</option><option>🍕 Food</option><option>🌲 Trip</option><option>🛠️ Project</option><option>🎁 Wish</option></select></label>
+      <label>Your idea <input type="text" id="idea-text" maxlength="120" placeholder="e.g. Build a blanket fort cinema" required></label>
+      <label>From <select id="idea-who"><option>Family</option><option>Jacqueline</option><option>Michael</option><option>Kiddo</option></select></label>
+    </div>
+    <button class="btn" type="submit">Pin the idea</button>
+  </form>
+</section>
+
+<!-- ============ CHAT / NOTES ============ -->
+<section id="chat" class="section">
+  <h2>💬 Family Chat &amp; Notes</h2>
+  <p class="section__sub" data-copy-little="Leave a happy message for the family!"
+    data-copy-growing="Leave notes and messages for each other on this billboard."
+    data-copy-teens="Family message wall for this device — great for shared tablets at home."
+    data-copy-grown="Notes wall for whoever opens this billboard on this device.">Leave notes and messages for each other on this billboard.</p>
+  <p class="local-note">📱 This is a <strong>device-local notes wall, not live chat</strong> — messages stay in this browser and aren't sent anywhere. For real messaging, use your usual family chat app.</p>
+  <div class="chat-box" id="chat-box" aria-live="polite"></div>
+  <form class="panel panel--inline" id="chat-form">
+    <label class="sr-only" for="chat-who">Who is writing</label>
+    <select id="chat-who"><option>Jacqueline</option><option>Michael</option><option>Kiddo</option><option>Family</option></select>
+    <label class="sr-only" for="chat-text">Message</label>
+    <input type="text" id="chat-text" maxlength="240" placeholder="Write something kind…" required>
+    <button class="btn" type="submit">Post</button>
+  </form>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section id="plans" class="section section--alt">
   <h2>🗓️ Family Plans</h2>
-  <div class="grid">
-    <article class="tile"><h3>🍕 Pizza Night</h3><p>Mondays &amp; Wednesdays — homemade from scratch, new toppings every time, never the same twice!</p></article>
-    <article class="tile"><h3>🥗 Salad Party</h3><p>Crunchy, colourful salads of all sorts.</p></article>
+  <div class="grid" id="plans-grid">
+    <article class="tile"><h3>🍕 Pizza Night</h3><p>Mondays &amp; Wednesdays — homemade from scratch, new toppings every time, never the same twice! <a href="#recipe-margherita">Open the recipe →</a></p></article>
+    <article class="tile"><h3>🥗 Salad Party</h3><p>Crunchy, colourful salads of all sorts. <a href="#recipe-salads">Salad ideas →</a></p></article>
     <article class="tile"><h3>🎬 Movie &amp; Cocoa</h3><p>Blankets, popcorn, and a family favourite film.</p></article>
   </div>
+  <form class="panel" id="plan-form">
+    <h3>➕ Add a plan</h3>
+    <div class="form-grid">
+      <label>Plan <input type="text" id="plan-text" maxlength="100" placeholder="e.g. Saturday trail walk" required></label>
+      <label class="advanced">When? <input type="date" id="plan-date"></label>
+    </div>
+    <button class="btn" type="submit">Add plan</button>
+  </form>
 </section>
-<section id="trips" class="section section--alt">
-  <h2>🌲 Trips &amp; Adventures</h2>
-  <div class="grid">
-    <article class="tile"><h3>Algonquin</h3><p>Trees, lakes, trails and starry skies.</p></article>
-    <article class="tile"><h3>Germany</h3><p>A someday adventure on our wish list.</p></article>
-    <article class="tile"><h3>British Columbia</h3><p>Mountains and ocean air, one day soon.</p></article>
-  </div>
-</section>
-<section id="food" class="section">
-  <h2>🍽️ Food Favourites</h2>
-  <div class="range" role="group" aria-label="Food view range">
-    <button data-range="week" class="is-active">Week</button><button data-range="month">Month</button>
-    <button data-range="year">Year</button><button data-range="all">All time</button>
-  </div>
-  <p id="food-summary" class="section__sub">This week: pizza night, salad party and breakfast plates.</p>
-  <div class="gallery">
-    <button class="card" data-caption="Pizza night favourite"><img src="assets/food-pizza.jpg" alt="Whole pizza"><span>Pizza night</span></button>
-    <button class="card" data-caption="Penne in tomato sauce"><img src="assets/food-pasta.jpg" alt="Penne pasta in tomato sauce"><span>Penne pasta</span></button>
-    <button class="card" data-caption="Breakfast plate with fruit"><img src="assets/food-breakfast.jpg" alt="Omelette breakfast plate with fruit"><span>Breakfast plate</span></button>
-    <button class="card" data-caption="Pizza on a wooden board"><img src="assets/food-pizza2.jpg" alt="Pizza on wooden board"><span>Wooden-board pizza</span></button>
-  </div>
-</section>
-<section id="kitchen" class="section section--alt">
-  <h2>👩‍🍳 Kitchen Fun</h2>
-  <div class="grid">
-    <article class="tile"><h3>Margherita Plus Pizza</h3><p>Tomato, mozzarella, basil — simple and perfect.</p></article>
-    <article class="tile"><h3>Shawarma Bowl</h3><p>Rice, chicken, crunchy veggies and garlic yogurt sauce.</p></article>
-    <article class="tile"><h3>Tzatziki Dip</h3><p>Yogurt, cucumber, lemon and dill. Great with pita!</p></article>
-  </div>
-</section>
-<section id="health" class="section">
-  <h2>👟 Family Health &amp; Movement</h2>
-  <p class="section__sub">Stronger together — walks, steps, sleep and play.</p>
-  <div class="grid">
-    <article class="tile"><h3>🚶 Daily Walks</h3><p>Evening strolls and weekend trail walks. Every step counts!</p></article>
-    <article class="tile"><h3>😴 Sleep Well</h3><p>Cosy bedtime routines help everyone recharge.</p></article>
-    <article class="tile"><h3>🏃 Move &amp; Play</h3><p>Dancing in the kitchen, stretching, and outdoor games.</p></article>
-  </div>
+
+<!-- ============ PLACES / TRIPS ============ -->
+<section id="places" class="section">
+  <h2>📍 Places &amp; Trips</h2>
+  <p class="section__sub" data-copy-little="Places we love and places we dream about!"
+    data-copy-growing="Our favourite places and someday trips — general areas only, no exact addresses."
+    data-copy-teens="Place pins for memories and wish-list trips. Keep it general — city or park level."
+    data-copy-grown="General-area place pins (no exact addresses) linking memories, food and trip wishes.">Our favourite places and someday trips — general areas only, no exact addresses.</p>
+  <div class="grid" id="places-grid"></div>
+  <form class="panel" id="place-form">
+    <h3>➕ Add a place</h3>
+    <div class="form-grid">
+      <label>Place (general area) <input type="text" id="place-name" maxlength="60" placeholder="e.g. Algonquin Park" required></label>
+      <label>Kind <select id="place-kind"><option>💚 Favourite</option><option>✨ Wish trip</option><option>🍽️ Yummy memory</option><option>📸 Photo spot</option></select></label>
+      <label>Note <input type="text" id="place-note" maxlength="120" placeholder="Why we love it / dream of it"></label>
+    </div>
+    <button class="btn" type="submit">Pin the place</button>
+    <p class="hint">Please keep places general (town, park or region) — never a home address.</p>
+  </form>
 </section>
 </main>
-<footer><p>Made with ❤️ by Jacqueline &amp; Michael · Family Billboard</p></footer>
+
+<footer>
+  <p>Made with ❤️ by Jacqueline &amp; Michael · Family Billboard</p>
+  <p class="hint">Family-safe: no exact addresses, no private details. Added entries live only in this browser.</p>
+  <button type="button" class="btn btn--ghost advanced" id="clear-data">Clear this device's added entries</button>
+</footer>
+
 <dialog id="lightbox" aria-label="Photo viewer">
   <button id="lightbox-close" aria-label="Close">✕</button>
   <img id="lightbox-img" alt="">
